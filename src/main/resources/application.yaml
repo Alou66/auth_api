@@ -1,0 +1,38 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth_api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auth_api_db
+    username: alassane
+    password: alou123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+
+banque:
+  api:
+    url: http://localhost:8080
+
+jwt:
+  secret: mon_secret_tres_long_pour_le_projet_wallet_auth_api_2026
+
+  expiration: 86400000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+  api-docs:
+    path: /v3/api-docs
