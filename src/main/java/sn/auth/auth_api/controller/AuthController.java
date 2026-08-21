@@ -46,13 +46,24 @@ public class AuthController {
 
     @GetMapping("/check/{telephone}")
     @Operation(
-            summary = "Vérifier l'état de l'OTP",
-            description = "Retourne true si un OTP valide (valide=true, utilise=false) existe pour ce téléphone",
-            security = @SecurityRequirement(name = "Bearer Authentication")
+            summary = "[Interne] Vérifier l'état de l'OTP",
+            description = "Appelé par banque1_api avant la création d'un compte. Retourne true si un OTP valide " +
+                    "(valide=true, utilise=false) existe pour ce téléphone. Protégé par clé API interne."
     )
     public ResponseEntity<ApiResponse<Boolean>> checkOtp(@PathVariable String telephone) {
         boolean isValid = authHelper.handleCheckOtp(telephone);
         return ResponseEntity.ok(ApiResponse.success("Vérification OTP", isValid));
+    }
+
+    @PostMapping("/consume/{telephone}")
+    @Operation(
+            summary = "[Interne] Consommer l'OTP",
+            description = "Appelé par banque1_api juste après la création réussie d'un compte, pour marquer " +
+                    "l'OTP comme utilisé et empêcher sa réutilisation. Protégé par clé API interne."
+    )
+    public ResponseEntity<ApiResponse<Void>> consumeOtp(@PathVariable String telephone) {
+        authHelper.handleConsumeOtp(telephone);
+        return ResponseEntity.ok(ApiResponse.success("OTP consommé"));
     }
 
     @GetMapping("/validate-token")

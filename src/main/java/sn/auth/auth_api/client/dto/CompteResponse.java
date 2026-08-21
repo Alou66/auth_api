@@ -13,6 +13,5 @@ public class CompteResponse {
     private String telephone;
     private String nom;
     private String prenom;
-    private String role;
     private boolean actif;
 }

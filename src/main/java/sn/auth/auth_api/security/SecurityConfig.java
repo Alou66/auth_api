@@ -20,11 +20,16 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final InternalApiKeyFilter internalApiKeyFilter;
 
     private static final String[] PUBLIC_ENDPOINTS = {
             "/api/auth/send-otp",
             "/api/auth/verify-otp",
             "/api/auth/login",
+            // Protégés par InternalApiKeyFilter, pas par JWT (appelés par banque1_api,
+            // avant qu'un JWT utilisateur puisse exister)
+            "/api/auth/check/**",
+            "/api/auth/consume/**",
             "/swagger-ui/**",
             "/swagger-ui.html",
             "/v3/api-docs/**"
@@ -41,6 +46,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
+                .addFilterBefore(internalApiKeyFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

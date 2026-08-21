@@ -1,6 +1,7 @@
 package sn.auth.auth_api.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import sn.auth.auth_api.exception.BadRequestException;
@@ -13,6 +14,7 @@ import java.time.LocalDateTime;
 @Service
 @RequiredArgsConstructor
 @Transactional
+@Slf4j
 public class OtpService {
 
     private final OtpCodeRepository otpCodeRepository;
@@ -31,6 +33,10 @@ public class OtpService {
                 .createdAt(LocalDateTime.now())
                 .expiresAt(LocalDateTime.now().plusMinutes(OTP_EXPIRY_MINUTES))
                 .build();
+
+        // Pas de passerelle SMS dans ce projet académique : le code sort ici en log
+        // au lieu d'être envoyé par SMS.
+        log.info("OTP généré pour {} : {}", telephone, otpCode.getCode());
 
         return otpCodeRepository.save(otpCode);
     }

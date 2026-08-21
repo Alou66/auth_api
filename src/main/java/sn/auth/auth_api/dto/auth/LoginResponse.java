@@ -17,6 +17,5 @@ public class LoginResponse {
     private String telephone;
     private String nom;
     private String prenom;
-    private String role;
     private LocalDateTime tokenExpiresAt;
 }
