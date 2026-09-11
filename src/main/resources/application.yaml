@@ -46,6 +46,14 @@ internal:
   api:
     key: ${INTERNAL_API_KEY}
 
+# Compte Brevo (https://app.brevo.com) : clé API "Transactional Email" et
+# adresse expéditrice, utilisées pour envoyer les codes OTP par email.
+brevo:
+  api-key: ${BREVO_API_KEY}
+  sender:
+    email: ${BREVO_SENDER_EMAIL}
+    name: ${BREVO_SENDER_NAME:Banque}
+
 springdoc:
   swagger-ui:
     path: /swagger-ui.html

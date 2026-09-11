@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 import sn.auth.auth_api.exception.BadRequestException;
 import sn.auth.auth_api.model.OtpCode;
 import sn.auth.auth_api.repository.OtpCodeRepository;
+import sn.auth.auth_api.service.email.EmailSender;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
@@ -18,15 +19,17 @@ import java.time.LocalDateTime;
 public class OtpService {
 
     private final OtpCodeRepository otpCodeRepository;
+    private final EmailSender emailSender;
 
     private static final int OTP_EXPIRY_MINUTES = 5;
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    public OtpCode sendOtp(String telephone) {
+    public OtpCode sendOtp(String telephone, String email) {
         otpCodeRepository.deleteByTelephoneAndValideAndUtilise(telephone, false, false);
 
         OtpCode otpCode = OtpCode.builder()
                 .telephone(telephone)
+                .email(email)
                 .code(generateCode())
                 .valide(false)
                 .utilise(false)
@@ -34,11 +37,12 @@ public class OtpService {
                 .expiresAt(LocalDateTime.now().plusMinutes(OTP_EXPIRY_MINUTES))
                 .build();
 
-        // Pas de passerelle SMS dans ce projet académique : le code sort ici en log
-        // au lieu d'être envoyé par SMS.
-        log.info("OTP généré pour {} : {}", telephone, otpCode.getCode());
+        OtpCode saved = otpCodeRepository.save(otpCode);
 
-        return otpCodeRepository.save(otpCode);
+        emailSender.sendOtpEmail(email, saved.getCode(), OTP_EXPIRY_MINUTES);
+        log.info("OTP généré pour {} (envoyé à {})", telephone, email);
+
+        return saved;
     }
 
     public OtpCode verifyOtp(String telephone, String code) {

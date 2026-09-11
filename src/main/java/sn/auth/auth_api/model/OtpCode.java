@@ -24,6 +24,9 @@ public class OtpCode {
     private String telephone;
 
     @Column(nullable = false)
+    private String email;
+
+    @Column(nullable = false)
     private String code;
 
     @Column(nullable = false)

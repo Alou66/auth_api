@@ -27,10 +27,10 @@ public class AuthHelper {
 
     public OtpResponse handleSendOtp(OtpRequest request) {
         String telephone = normalizeTelephone(request.getTelephone());
-        OtpCode otpCode = otpService.sendOtp(telephone);
+        OtpCode otpCode = otpService.sendOtp(telephone, request.getEmail().trim());
 
         return OtpResponse.builder()
-                .message("Code OTP envoyé au " + telephone)
+                .message("Code OTP envoyé à " + otpCode.getEmail())
                 .expiresAt(otpCode.getExpiresAt())
                 .build();
     }
