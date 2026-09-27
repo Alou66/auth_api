@@ -31,7 +31,7 @@ spring:
 
 banque:
   api:
-    url: ${BANQUE_API_URL:http://localhost:8080}
+    url: ${BANQUE_API_URL:http://localhost:8083}
 
 # Doit être strictement identique à jwt.secret dans banque1_api/application.yaml :
 # banque1_api ne réémet plus de JWT, il se contente de valider ceux émis ici.
